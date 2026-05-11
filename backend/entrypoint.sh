@@ -6,6 +6,8 @@ for i in 1 2 3 4 5 6 7 8 9 10; do
   echo "  retry $i..."
   sleep 2
 done
+echo "Collecting static files..."
+python manage.py collectstatic --noinput
 echo "Migrations..."
 python manage.py migrate --noinput
 echo "Scylla schema (best effort, after short wait)..."
