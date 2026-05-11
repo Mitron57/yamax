@@ -1,0 +1,852 @@
+/* Yamax design tokens. Yandex-leaning palette + flatter Yandex radii.
+   Light is the default; dark is opt-in via [data-theme="dark"].
+   Font scale is driven from the ThemeContext via --yx-font-scale. */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --yx-bg: #f5f5f5;
+  --yx-bg-elevated: #ffffff;
+  --yx-surface: #ffffff;
+  --yx-surface-hover: #efeeed;
+  --yx-surface-active: #e6e5e3;
+
+  --yx-rail-bg: #ffffff;
+  --yx-rail-icon: #6f6f6f;
+  --yx-rail-icon-active: #fc3f1d;
+
+  --yx-text: #21201f;
+  --yx-text-secondary: #6f6f6f;
+  --yx-text-muted: #9a9a9a;
+
+  --yx-border: rgba(0, 0, 0, 0.08);
+  --yx-border-strong: rgba(0, 0, 0, 0.16);
+
+  --yx-accent: #fc3f1d;
+  --yx-accent-soft: rgba(252, 63, 29, 0.10);
+  --yx-accent-strong: #e02d11;
+  --yx-on-accent: #ffffff;
+
+  --yx-bubble-own: #fc3f1d;
+  --yx-bubble-own-text: #ffffff;
+  --yx-bubble-other: #ffffff;
+  --yx-bubble-other-text: #21201f;
+
+  --yx-link: #0044bb;
+  --yx-success: #1bb04a;
+  --yx-danger: #d92020;
+
+  --yx-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
+  --yx-shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+  --yx-radius-sm: 6px;
+  --yx-radius-md: 10px;
+  --yx-radius-lg: 14px;
+  --yx-radius-pill: 999px;
+
+  --yx-gap: 12px;
+  --yx-font-scale: 1;
+  --yx-font-sans: "YS Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --yx-bg: #1a1a1a;
+  --yx-bg-elevated: #262626;
+  --yx-surface: #262626;
+  --yx-surface-hover: #2f2f2f;
+  --yx-surface-active: #3a3a3a;
+
+  --yx-rail-bg: #1f1f1f;
+  --yx-rail-icon: #a3a3a3;
+  --yx-rail-icon-active: #fc3f1d;
+
+  --yx-text: #f0f0f0;
+  --yx-text-secondary: #a3a3a3;
+  --yx-text-muted: #6b6b6b;
+
+  --yx-border: rgba(255, 255, 255, 0.08);
+  --yx-border-strong: rgba(255, 255, 255, 0.18);
+
+  --yx-accent: #fc3f1d;
+  --yx-accent-soft: rgba(252, 63, 29, 0.18);
+  --yx-accent-strong: #ff5a3a;
+  --yx-on-accent: #ffffff;
+
+  --yx-bubble-own: #fc3f1d;
+  --yx-bubble-own-text: #ffffff;
+  --yx-bubble-other: #262626;
+  --yx-bubble-other-text: #f0f0f0;
+
+  --yx-link: #6aa3ff;
+  --yx-success: #2acc63;
+  --yx-danger: #ff5a5a;
+
+  --yx-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --yx-shadow-md: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+html,
+body {
+  background: var(--yx-bg);
+  color: var(--yx-text);
+  font-family: var(--yx-font-sans);
+}
+
+body {
+  font-size: calc(15px * var(--yx-font-scale));
+}
+
+/* App shell layout primitives. */
+
+.yx-shell {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  background: var(--yx-bg);
+  color: var(--yx-text);
+  overflow: hidden;
+}
+
+.yx-rail {
+  width: 72px;
+  flex: 0 0 72px;
+  background: var(--yx-rail-bg);
+  border-right: 1px solid var(--yx-border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0 12px;
+  gap: 4px;
+}
+
+.yx-rail__brand {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--yx-radius-md);
+  background: var(--yx-accent);
+  color: var(--yx-on-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+.yx-rail__btn {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--yx-radius-md);
+  border: none;
+  background: transparent;
+  color: var(--yx-rail-icon);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.yx-rail__btn:hover {
+  background: var(--yx-surface-hover);
+  color: var(--yx-text);
+}
+
+.yx-rail__btn--active {
+  background: var(--yx-accent-soft);
+  color: var(--yx-rail-icon-active);
+}
+
+.yx-rail__spacer {
+  flex: 1;
+}
+
+.yx-rail__avatar {
+  margin-top: 12px;
+}
+
+/* Two-pane (list + detail) split inside a section. */
+
+.yx-pane {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.yx-pane__list {
+  width: 340px;
+  flex: 0 0 340px;
+  border-right: 1px solid var(--yx-border);
+  background: var(--yx-bg-elevated);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.yx-pane__detail {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--yx-bg);
+}
+
+/* List header + items. */
+
+.yx-list__header {
+  padding: 14px 16px 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid var(--yx-border);
+}
+
+.yx-list__title {
+  font-size: calc(18px * var(--yx-font-scale));
+  font-weight: 600;
+  flex: 1;
+}
+
+.yx-list__scroller {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 6px 6px 12px;
+}
+
+.yx-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--yx-surface-hover);
+  border-radius: var(--yx-radius-md);
+  padding: 8px 12px;
+  color: var(--yx-text-secondary);
+  margin: 8px 12px 4px;
+}
+
+.yx-search input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--yx-text);
+  font: inherit;
+}
+
+.yx-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--yx-radius-md);
+  cursor: pointer;
+  transition: background 0.16s;
+  min-width: 0;
+}
+
+.yx-row + .yx-row {
+  margin-top: 2px;
+}
+
+.yx-row:hover {
+  background: var(--yx-surface-hover);
+}
+
+.yx-row--active {
+  background: var(--yx-accent-soft);
+}
+
+.yx-row__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.yx-row__title {
+  font-size: calc(15px * var(--yx-font-scale));
+  font-weight: 600;
+  color: var(--yx-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yx-row__subtitle {
+  font-size: calc(13px * var(--yx-font-scale));
+  color: var(--yx-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yx-row__time {
+  font-size: 11px;
+  color: var(--yx-text-muted);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Conversation. */
+
+.yx-chat-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--yx-border);
+  background: var(--yx-bg-elevated);
+}
+
+.yx-chat-header__title {
+  font-size: calc(16px * var(--yx-font-scale));
+  font-weight: 600;
+}
+
+.yx-chat-header__subtitle {
+  font-size: 12px;
+  color: var(--yx-text-secondary);
+}
+
+.yx-chat-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--yx-text-muted);
+  font-size: 14px;
+}
+
+.yx-msg-list {
+  flex: 1;
+  overflow: auto;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.yx-bubble {
+  max-width: min(72%, 540px);
+  padding: 8px 12px;
+  border-radius: var(--yx-radius-lg);
+  font-size: calc(14px * var(--yx-font-scale));
+  line-height: 1.4;
+  word-break: break-word;
+  box-shadow: var(--yx-shadow-sm);
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.yx-bubble--own {
+  align-self: flex-end;
+  background: var(--yx-bubble-own);
+  color: var(--yx-bubble-own-text);
+  border-bottom-right-radius: var(--yx-radius-sm);
+}
+
+.yx-bubble--other {
+  align-self: flex-start;
+  background: var(--yx-bubble-other);
+  color: var(--yx-bubble-other-text);
+  border: 1px solid var(--yx-border);
+  border-bottom-left-radius: var(--yx-radius-sm);
+}
+
+.yx-bubble__meta {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.yx-composer {
+  border-top: 1px solid var(--yx-border);
+  background: var(--yx-bg-elevated);
+  padding: 10px 16px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.yx-composer__field {
+  flex: 1;
+  background: var(--yx-surface-hover);
+  border-radius: var(--yx-radius-md);
+  padding: 10px 12px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.yx-composer__field textarea {
+  flex: 1;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--yx-text);
+  font: inherit;
+  max-height: 160px;
+  min-height: 22px;
+  line-height: 1.4;
+}
+
+.yx-send {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: var(--yx-accent);
+  color: var(--yx-on-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.yx-send:hover {
+  background: var(--yx-accent-strong);
+}
+
+.yx-send:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.yx-composer__hint {
+  font-size: 11px;
+  color: var(--yx-text-muted);
+  padding: 0 4px 4px;
+}
+
+/* Generic surface cards used by settings + contacts. */
+
+.yx-card {
+  background: var(--yx-bg-elevated);
+  border: 1px solid var(--yx-border);
+  border-radius: var(--yx-radius-lg);
+  padding: 20px 24px;
+}
+
+.yx-section-title {
+  font-size: calc(13px * var(--yx-font-scale));
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--yx-text-secondary);
+  margin: 0 0 8px;
+}
+
+.yx-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--yx-border);
+}
+
+.yx-tabs__btn {
+  border: none;
+  background: transparent;
+  color: var(--yx-text-secondary);
+  padding: 8px 14px;
+  border-radius: var(--yx-radius-pill);
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.yx-tabs__btn:hover {
+  background: var(--yx-surface-hover);
+  color: var(--yx-text);
+}
+
+.yx-tabs__btn--active,
+.yx-tabs__btn--active:hover {
+  background: var(--yx-accent-soft);
+  color: var(--yx-accent);
+}
+
+.yx-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--yx-radius-md);
+  border: 1px solid var(--yx-border-strong);
+  background: var(--yx-bg-elevated);
+  color: var(--yx-text);
+  font: inherit;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.yx-input:focus {
+  border-color: var(--yx-accent);
+  box-shadow: 0 0 0 3px var(--yx-accent-soft);
+}
+
+.yx-btn {
+  border: 1px solid transparent;
+  background: var(--yx-accent);
+  color: var(--yx-on-accent);
+  padding: 8px 16px;
+  border-radius: var(--yx-radius-md);
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.yx-btn:hover {
+  background: var(--yx-accent-strong);
+}
+
+.yx-btn--ghost {
+  background: transparent;
+  color: var(--yx-text);
+  border-color: var(--yx-border-strong);
+}
+
+.yx-btn--ghost:hover {
+  background: var(--yx-surface-hover);
+}
+
+.yx-btn--danger {
+  background: transparent;
+  border-color: var(--yx-danger);
+  color: var(--yx-danger);
+}
+
+.yx-btn--danger:hover {
+  background: var(--yx-danger);
+  color: var(--yx-on-accent);
+}
+
+.yx-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--yx-gap);
+}
+
+.yx-stack--lg {
+  gap: 20px;
+}
+
+.yx-row-flex {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.yx-spacer {
+  flex: 1;
+}
+
+/* Modal */
+
+.yx-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 24px;
+}
+
+.yx-modal {
+  width: min(420px, 100%);
+  background: var(--yx-bg-elevated);
+  border: 1px solid var(--yx-border);
+  border-radius: var(--yx-radius-lg);
+  box-shadow: var(--yx-shadow-md);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-height: 80vh;
+  overflow: auto;
+}
+
+.yx-modal__title {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* Settings two-pane override */
+
+.yx-settings-list {
+  padding: 12px 8px;
+}
+
+.yx-settings-list__item {
+  padding: 12px 14px;
+  border-radius: var(--yx-radius-md);
+  cursor: pointer;
+  color: var(--yx-text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.yx-settings-list__item--active {
+  background: var(--yx-accent-soft);
+  color: var(--yx-accent);
+}
+
+.yx-settings-list__item:hover {
+  background: var(--yx-surface-hover);
+}
+
+.yx-settings-body {
+  padding: 24px;
+  overflow: auto;
+}
+
+/* Error / status callout shared across pages. */
+
+.yx-callout {
+  border-radius: var(--yx-radius-md);
+  padding: 10px 12px;
+  font-size: 13px;
+  background: var(--yx-accent-soft);
+  color: var(--yx-danger);
+  border: 1px solid var(--yx-border);
+}
+
+.yx-callout--error {
+  background: rgba(217, 32, 32, 0.08);
+  border-color: rgba(217, 32, 32, 0.24);
+}
+
+/* --- Form polish ------------------------------------------------------------
+   Spacing wrapper around MAX Input/Textarea. MAX components ship their own
+   focused/disabled visuals (token-driven), so this just stretches and stacks. */
+
+.yx-field {
+  display: block;
+  width: 100%;
+}
+
+.yx-field + .yx-field {
+  margin-top: 12px;
+}
+
+.yx-field > input,
+.yx-field > textarea {
+  width: 100%;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--yx-text-secondary);
+  opacity: 1;
+}
+
+/* Status row (AppearanceSettings). */
+
+.yx-status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  background: var(--yx-surface-hover);
+  border: 1px solid var(--yx-border);
+  border-radius: var(--yx-radius-md);
+  color: var(--yx-text);
+  font-size: calc(13px * var(--yx-font-scale));
+}
+
+.yx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--yx-radius-pill);
+  border: 1px solid var(--yx-border-strong);
+  background: transparent;
+  color: var(--yx-text-secondary);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.yx-chip--active {
+  background: var(--yx-accent-soft);
+  border-color: var(--yx-accent);
+  color: var(--yx-accent);
+}
+
+/* Saved-chat tile (bookmark over branded fill). */
+
+.yx-saved-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, var(--yx-accent), var(--yx-accent-strong));
+  color: var(--yx-on-accent);
+  border-radius: var(--yx-radius-md);
+}
+
+.yx-row--saved {
+  background: var(--yx-accent-soft);
+}
+
+.yx-row--saved .yx-row__title {
+  color: var(--yx-text);
+}
+
+/* Hover-only kebab button on chat list rows + message bubbles. */
+
+.yx-row {
+  position: relative;
+}
+
+.yx-row__menu-btn {
+  border: none;
+  background: transparent;
+  color: var(--yx-text-secondary);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--yx-radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: background 0.15s, color 0.15s, opacity 0.15s;
+}
+
+.yx-row:hover .yx-row__menu-btn,
+.yx-row__menu-btn:focus-visible,
+.yx-row__menu-btn[aria-expanded="true"] {
+  opacity: 1;
+}
+
+.yx-row__menu-btn:hover {
+  background: var(--yx-surface-active);
+  color: var(--yx-text);
+}
+
+/* Floating menu surface (also used for chat-row + message-bubble menus). */
+
+.yx-menu {
+  position: absolute;
+  z-index: 30;
+  min-width: 180px;
+  background: var(--yx-bg-elevated);
+  border: 1px solid var(--yx-border);
+  border-radius: var(--yx-radius-md);
+  box-shadow: var(--yx-shadow-md);
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.yx-menu__item {
+  background: transparent;
+  border: none;
+  color: var(--yx-text);
+  padding: 8px 12px;
+  border-radius: var(--yx-radius-sm);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.yx-menu__item:hover {
+  background: var(--yx-surface-hover);
+}
+
+.yx-menu__item--danger {
+  color: var(--yx-danger);
+}
+
+.yx-menu__item--danger:hover {
+  background: rgba(217, 32, 32, 0.10);
+}
+
+/* Header IconButton on the conversation header (settings trigger). */
+
+.yx-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--yx-radius-md);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--yx-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.yx-icon-btn:hover {
+  background: var(--yx-surface-hover);
+  color: var(--yx-text);
+}
+
+.yx-icon-btn:focus-visible {
+  outline: none;
+  border-color: var(--yx-accent);
+  box-shadow: 0 0 0 3px var(--yx-accent-soft);
+}
+
+/* Message bubble — own-message hover menu hook (kebab). */
+
+.yx-bubble {
+  position: relative;
+}
+
+.yx-bubble__menu-btn {
+  position: absolute;
+  top: 4px;
+  right: -28px;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: var(--yx-radius-sm);
+  background: var(--yx-bg-elevated);
+  color: var(--yx-text-secondary);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, background 0.15s, color 0.15s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--yx-shadow-sm);
+}
+
+.yx-bubble--own .yx-bubble__menu-btn {
+  right: auto;
+  left: -28px;
+}
+
+.yx-bubble:hover .yx-bubble__menu-btn,
+.yx-bubble__menu-btn[aria-expanded="true"] {
+  opacity: 1;
+}
+
+.yx-bubble__menu-btn:hover {
+  color: var(--yx-text);
+  background: var(--yx-surface-hover);
+}
+
+/* Confirm dialog — minimal inline reuse of yx-modal classes. */
+
+.yx-confirm__actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+

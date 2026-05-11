@@ -1,0 +1,143 @@
+/* Maps a subset of @maxhub/max-ui CSS variables onto our --yx-* tokens so MAX
+   components inherit the Yamax palette (Yandex-leaning red accent, neutral
+   surfaces, current type ramp).
+
+   MAX exposes its tokens on `.MaxUI_colorScheme_<scheme>__<hash>` and
+   `.MaxUI_platform_<platform>__<hash>` classes that wrap every <MaxUI>
+   subtree. The hash is build-generated, so we anchor on the stable prefix
+   via attribute selectors.
+
+   Notes / unavailable mappings (для воспроизводимости):
+   - MAX зашивает state-токены (states-background-active-themed: #0062cc,
+     states-background-hovered-themed: #479fff, и т.д.) с конкретными
+     синими оттенками. Здесь мы переопределяем только верхний уровень
+     (themed → red), а hover/active состояния выводим из Yamax-палитры
+     через color-mix(); большинство глубоких state-токенов мы трогать не
+     стали — это потребовало бы зеркалирования всей матрицы состояний MAX.
+   - Тайпографика (--family-base, --family-accent, --size-*, --height-*)
+     остаётся внутри MAX по умолчанию: они привязаны к ОС-fallback стеку,
+     который близок к нашему "YS Text".
+   - Спейсинг (--spacing-size-*) и border-radius (--size-border-radius-*)
+     задаются через .MaxUI_platform_*, поэтому в правилах ниже мы тоже
+     цепляем `[class*="MaxUI_platform_"]`.
+*/
+
+/* ---------------------------------------------------------------- color */
+
+[class*="MaxUI_colorScheme_light"],
+[class*="MaxUI_colorScheme_dark"] {
+  /* Surfaces */
+  --background-surface-primary: var(--yx-bg-elevated);
+  --background-surface-secondary: var(--yx-surface-hover);
+  --background-surface-tertiary: var(--yx-surface-hover);
+  --background-surface-card: var(--yx-bg-elevated);
+  --background-surface-floating: var(--yx-bg-elevated);
+  --background-surface-ground: var(--yx-bg);
+  --background-transparent: transparent;
+
+  /* Контрастные / floating-варианты обоих платформ */
+  --background-contrast-floating-android: var(--yx-bg-elevated);
+  --background-contrast-floating-i-os: var(--yx-bg-elevated);
+  --background-contrast-floating-secondary-android: var(--yx-surface-hover);
+  --background-contrast-floating-secondary-i-os: var(--yx-surface-hover);
+  --background-neutral-floating-android: var(--yx-text-secondary);
+  --background-neutral-floating-i-os: var(--yx-text-secondary);
+
+  /* Local top/tab bars */
+  --background-local-top-bar-primary-android: var(--yx-bg-elevated);
+  --background-local-top-bar-primary-i-os: var(--yx-bg-elevated);
+  --background-local-top-bar-secondary-android: var(--yx-bg);
+  --background-local-top-bar-secondary-i-os: var(--yx-bg);
+  --background-local-tab-bar-android: var(--yx-bg-elevated);
+  --background-local-tab-bar-i-os: var(--yx-bg-elevated);
+  --background-local-chips-default: var(--yx-surface-hover);
+  --background-local-chips-active: var(--yx-accent);
+
+  /* Text */
+  --text-primary: var(--yx-text);
+  --text-primary-static: var(--yx-text);
+  --text-secondary: var(--yx-text-secondary);
+  --text-tertiary: var(--yx-text-muted);
+  --text-subhead: var(--yx-text);
+  --text-contrast: var(--yx-on-accent);
+  --text-contrast-static: var(--yx-on-accent);
+
+  /* Icons */
+  --icon-primary: var(--yx-text);
+  --icon-primary-static: var(--yx-text);
+  --icon-secondary: var(--yx-text-secondary);
+  --icon-tertiary: var(--yx-text-muted);
+  --icon-quaternary: var(--yx-text-muted);
+
+  /* Strokes / separators / borders */
+  --stroke-separator-primary: var(--yx-border);
+  --stroke-separator-secondary: var(--yx-border);
+  --stroke-separator-contrast: var(--yx-border-strong);
+  --stroke-secondary: var(--yx-border);
+  --stroke-contrast-static: var(--yx-border-strong);
+  --stroke-contrast-secondary-static: var(--yx-border);
+  --stroke-themed: var(--yx-accent);
+  --stroke-negative: var(--yx-danger);
+  --stroke-transparent: transparent;
+
+  /* Accent (themed) — Yandex red */
+  --accent-themed: var(--yx-accent);
+  --background-accent-themed: var(--yx-accent);
+  --background-accent-neutral-themed: var(--yx-accent);
+  --text-themed: var(--yx-accent);
+  --text-neutral-themed: var(--yx-on-accent);
+  --icon-themed: var(--yx-accent);
+
+  /* Contrast (on-accent) */
+  --background-accent-contrast: var(--yx-on-accent);
+  --background-accent-contrast-static: var(--yx-on-accent);
+  --background-accent-contrast-secondary: var(--yx-on-accent);
+
+  /* Negative / errors */
+  --accent-red: var(--yx-danger);
+  --background-accent-negative: var(--yx-danger);
+  --text-negative: var(--yx-danger);
+  --icon-negative: var(--yx-danger);
+  --stroke-negative: var(--yx-danger);
+
+  /* Hover/pressed states for the themed (accent) family — derive from yx accent
+     so primary buttons get a believable hover/pressed shade in both themes.
+     We keep --states-* for negative untouched (MAX hardcodes red-ish shades
+     close to ours already). */
+  --states-background-hovered-themed: var(--yx-accent-strong);
+  --states-background-pressed-themed: var(--yx-accent-strong);
+  --states-background-active-themed: var(--yx-accent-strong);
+  --states-text-hovered-themed: var(--yx-accent-strong);
+  --states-text-pressed-themed: var(--yx-accent-strong);
+  --states-text-active-themed: var(--yx-accent-strong);
+  --states-icon-hovered-themed: var(--yx-accent-strong);
+  --states-icon-pressed-themed: var(--yx-accent-strong);
+
+  /* Neutral hover/pressed — use yx surface-hover/active so secondary buttons
+     and tappables blend with our list rows. */
+  --states-background-hovered-neutral: var(--yx-surface-hover);
+  --states-background-pressed-neutral: var(--yx-surface-active);
+  --states-background-active-neutral: var(--yx-surface-active);
+  --states-background-hovered-transparent: var(--yx-surface-hover);
+  --states-background-pressed-transparent: var(--yx-surface-active);
+  --states-background-active-transparent: var(--yx-surface-active);
+}
+
+/* ---------------------------------------------- spacing & border-radius
+   Эти токены MAX задаёт через .MaxUI_platform_*, цепляем оба варианта. */
+
+[class*="MaxUI_platform_"] {
+  --size-border-radius-action-small: var(--yx-radius-sm);
+  --size-border-radius-action-medium: var(--yx-radius-md);
+  --size-border-radius-action-large: var(--yx-radius-lg);
+  --size-border-radius-semantic-border-radius: var(--yx-radius-md);
+  --size-border-radius-semantic-border-radius-card: var(--yx-radius-lg);
+  --size-border-radius-semantic-border-radius-floating: var(--yx-radius-lg);
+  --size-border-radius-semantic-border-radius-paper: var(--yx-radius-md);
+  --size-border-radius-semantic-border-radius-rounded: var(--yx-radius-pill);
+}
+
+/* MAX <Switch> — toggle accent matches our red. */
+[class*="MaxUI_colorScheme_"] {
+  --MaxUi-Switch__thumb_background: var(--yx-on-accent);
+}
